@@ -1,0 +1,83 @@
+/* ============================================================
+   MOCHERITO · encabezado y navegación global
+   ============================================================ */
+.nav{
+  /* menú flotante fijo, visible desde el primer instante (por encima de la
+     escena de apertura .boot z-index:1000) y siempre con un velo de fondo
+     que lo mantiene legible sobre la portada y las fotos */
+  position:fixed;left:0;right:0;top:0;z-index:1200;
+  background:linear-gradient(180deg,rgba(7,18,14,.78) 0%,rgba(7,18,14,.34) 62%,transparent 100%);
+  transition:background-color .5s,backdrop-filter .5s,border-color .5s;
+  border-bottom:1px solid transparent;
+}
+.nav.scrolled{background:rgba(7,18,14,.86);backdrop-filter:blur(14px);border-bottom-color:var(--line-2)}
+.nav-inner{max-width:var(--wrap);margin:0 auto;padding:14px 24px;display:flex;align-items:center;gap:28px;justify-content:space-between}
+.progress{position:absolute;left:0;top:0;height:1.5px;width:0;background:linear-gradient(90deg,var(--amber),var(--red))}
+.brand{display:flex;align-items:center;gap:11px}
+
+/* ---------- logotipo tipográfico MOCHERITO ----------
+   Réplica de la marca: la «O» es un chile, las letras llevan
+   degradado amarillo→naranja→rojo y debajo «◆ TABERNA CRIOLLA ◆». */
+.wm{
+  --wm-grad:linear-gradient(180deg,#FFE59A 0%,#FDC23F 28%,#FAAA1F 52%,#F3701A 78%,#EC3101 100%);
+  display:inline-flex;flex-direction:column;align-items:center;
+  font-size:34px;line-height:.8;white-space:nowrap;
+}
+.wm-top{display:flex;align-items:center;gap:.006em}
+.wm-lt{
+  font-family:var(--display);font-weight:400;letter-spacing:.004em;
+  background:var(--wm-grad);-webkit-background-clip:text;background-clip:text;
+  color:transparent;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 .04em 0 rgba(122,32,0,.6)) drop-shadow(0 .12em .16em rgba(0,0,0,.45));
+}
+.wm-o{
+  width:.59em;height:1.18em;object-fit:contain;margin:0 .012em;
+  filter:drop-shadow(0 .04em 0 rgba(122,32,0,.55)) drop-shadow(0 .12em .16em rgba(0,0,0,.45));
+}
+.wm-sub{
+  display:flex;align-items:center;gap:.9em;margin-top:.66em;
+  font-family:var(--sans);font-weight:600;text-transform:uppercase;
+  font-size:.2em;letter-spacing:.34em;
+  background:linear-gradient(180deg,#FFDE9B,#FAAA1F 70%,#F58A16);
+  -webkit-background-clip:text;background-clip:text;
+  color:transparent;-webkit-text-fill-color:transparent;
+}
+.wm-sub i{width:.5em;height:.5em;flex:0 0 auto;transform:rotate(45deg);background:var(--amber)}
+.wm--nav{font-size:27px}
+.wm--nav .wm-sub{font-size:9px;letter-spacing:.28em;margin-top:3px}
+.wm-nav-logo{
+  height:42px;width:auto;aspect-ratio:1183/369;display:block;object-fit:contain;
+  filter:drop-shadow(0 4px 12px rgba(0,0,0,.45));
+}
+
+/* ---------- enlaces del menú ---------- */
+.nav-links{display:flex;gap:22px;font-size:.82rem;color:var(--muted)}
+.nav-links a{position:relative;padding:4px 0;transition:color .3s}
+.nav-links a::after{content:'';position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--amber);transition:width .4s var(--ease)}
+.nav-links a:hover{color:var(--ink)}
+.nav-links a:hover::after{width:100%}
+.nav-links a[aria-current="page"]{color:var(--ink)}
+.nav-links a[aria-current="page"]::after{width:100%;background:var(--red)}
+.nav-right{display:flex;align-items:center;gap:14px}
+.nav-toggle{
+  display:none;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+  width:42px;height:42px;padding:0;background:none;border:1px solid var(--line);border-radius:999px;
+  transition:border-color .3s,background-color .3s;cursor:pointer;
+}
+.nav-toggle:hover{border-color:rgba(250,170,31,.5);background:rgba(250,170,31,.06)}
+.nav-toggle i{display:block;width:17px;height:1.5px;background:var(--ink);transition:transform .35s var(--ease),opacity .25s}
+.nav-toggle[aria-expanded="true"] i:nth-child(1){transform:translateY(5.5px) rotate(45deg)}
+.nav-toggle[aria-expanded="true"] i:nth-child(2){opacity:0}
+.nav-toggle[aria-expanded="true"] i:nth-child(3){transform:translateY(-5.5px) rotate(-45deg)}
+
+/* ---------- control de sonido ---------- */
+.sound{display:flex;align-items:center;gap:9px;background:none;border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-family:var(--mono);font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);transition:.3s;cursor:pointer}
+.sound:hover{color:var(--ink);border-color:rgba(244,239,228,.35)}
+.sound-bars{display:flex;align-items:flex-end;gap:2px;height:10px}
+.sound-bars i{width:2px;height:3px;background:currentColor;transition:height .25s var(--ease)}
+.sound[aria-pressed="true"]{color:var(--amber);border-color:rgba(250,170,31,.5)}
+.sound[aria-pressed="true"] .sound-bars i{animation:eq .9s ease-in-out infinite alternate}
+.sound[aria-pressed="true"] .sound-bars i:nth-child(2){animation-delay:.15s}
+.sound[aria-pressed="true"] .sound-bars i:nth-child(3){animation-delay:.3s}
+.sound[aria-pressed="true"] .sound-bars i:nth-child(4){animation-delay:.45s}
+@keyframes eq{from{height:3px}to{height:10px}}

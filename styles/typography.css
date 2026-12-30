@@ -1,0 +1,29 @@
+/* ============================================================
+   MOCHERITO · tipografía y escala de texto
+   ============================================================ */
+h1,h2,h3,h4,h5,h6{
+  font-family:var(--display);font-weight:400;letter-spacing:.01em;margin:0;line-height:1.08;
+}
+h2{font-size:clamp(1.9rem,4.2vw,3.2rem)}
+p{margin:0}
+a{color:inherit;text-decoration:none}
+
+.eyebrow{
+  font-family:var(--mono);font-size:.68rem;letter-spacing:.28em;
+  text-transform:uppercase;color:var(--amber);margin-bottom:16px;
+}
+.sr-only{
+  position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
+  clip:rect(0 0 0 0);white-space:nowrap;border:0;
+}
+
+/* titulares en degradado amarillo→ámbar (paleta de la marca) */
+.band:not(.band-light) h2,
+.page-head h1{
+  background:linear-gradient(180deg,#FFF7E6 0%,#FBE0A8 46%,#FAAA1F 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
+}
+.lede{margin-top:26px;max-width:48ch;color:var(--muted);font-size:clamp(1rem,1.4vw,1.14rem);font-weight:300}
+.lede em{color:var(--ink);font-style:normal;border-bottom:1px solid rgba(250,170,31,.55)}
+.section-note{margin-top:18px;color:var(--muted);font-weight:300;max-width:58ch}
+.band-light .section-note{color:rgba(11,36,28,.66)}

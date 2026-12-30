@@ -1,0 +1,46 @@
+/* ============================================================
+   MOCHERITO — TABERNA CRIOLLA · variables de marca
+   Paleta corporativa: verde #0E4E40 · amarillo #FAAA1F · rojo #EC3101
+   ============================================================ */
+
+/* tipografía de marca (archivo local) */
+@font-face{
+  font-family:'Omiwa';
+  src:url('../assets/fonts/Omiwa.otf') format('opentype');
+  font-weight:400;
+  font-style:normal;
+  font-display:swap;
+}
+
+:root{
+  /* --- paleta corporativa (Manual de Marca) ---
+     rojo = reconocimiento e impacto · amarillo = acentos · verde = equilibrio */
+  --red:#EC3101;
+  --amber:#FAAA1F;
+  --green:#0E4E40;
+  /* --- complementarios --- */
+  --white-warm:#FBF7EE;   /* blanco cálido */
+  --cream:#F5EFE2;        /* crema: fondos y lectura */
+  --beige:#E4D6BC;        /* beige */
+  --wood:#8A5A2B;         /* madera */
+  --charcoal:#161412;     /* negro carbón */
+  /* --- superficies del tema (taberna de noche) --- */
+  --bg:#07120E;
+  --bg-2:#0B1A14;
+  --ink:#F4EFE4;
+  --muted:rgba(244,239,228,.60);
+  --faint:rgba(244,239,228,.36);
+  --line:rgba(244,239,228,.12);
+  --line-2:rgba(244,239,228,.07);
+  /* --- tipografía --- */
+  --sans:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+  --display:'Omiwa',var(--sans);
+  --serif:'Instrument Serif','Times New Roman',Georgia,serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  /* --- layout y motion --- */
+  --wrap:1240px;
+  --ease:cubic-bezier(.2,.7,.2,1);
+  --hero-blur:4px;
+  /* --- patrón de ajíes (universo gráfico de marca) --- */
+  --aji-pattern:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='200' viewBox='0 0 180 200'%3E%3Cg%3E%3Cg transform='translate(6,2) scale(0.5)'%3E%3Cpath d='M62 50C60 36 54 26 45 20 36 14 25 14 17 18 28 19 37 24 44 31 50 37 55 44 57 52Z' fill='%230E4E40'/%3E%3Cpath d='M60 42C95 42 111 71 107 101 103 133 82 159 62 163 54 164 50 157 56 150 76 129 87 103 83 77 80 55 70 44 60 42Z' fill='%23EC3101'/%3E%3C/g%3E%3Cg transform='translate(98,102) scale(0.42)'%3E%3Cpath d='M62 50C60 36 54 26 45 20 36 14 25 14 17 18 28 19 37 24 44 31 50 37 55 44 57 52Z' fill='%230E4E40'/%3E%3Cpath d='M60 42C95 42 111 71 107 101 103 133 82 159 62 163 54 164 50 157 56 150 76 129 87 103 83 77 80 55 70 44 60 42Z' fill='%23EC3101'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}

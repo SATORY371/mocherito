@@ -1,0 +1,187 @@
+/* ============================================================
+   MOCHERITO · adaptación responsive (móvil, tablet, cortos y largos)
+   ============================================================ */
+@media (max-width:1040px){
+  .nav-toggle{display:flex}
+  /* el menú se convierte en panel desplegable (experiencia móvil propia) */
+  .nav-links{
+    position:absolute;left:0;right:0;top:100%;
+    flex-direction:column;gap:0;
+    background:rgba(7,18,14,.97);backdrop-filter:blur(16px);
+    border-bottom:1px solid var(--line-2);
+    padding:0 24px;max-height:0;overflow:hidden;opacity:0;pointer-events:none;
+    transition:max-height .5s var(--ease),opacity .35s var(--ease),padding .5s var(--ease);
+  }
+  .nav-links.open{max-height:calc(100dvh - 64px);opacity:1;pointer-events:auto;padding:8px 24px 22px;overflow-y:auto}
+  .nav-links a{padding:14px 2px;border-bottom:1px solid var(--line-2);font-size:.96rem;color:var(--ink)}
+  .nav-links a:last-child{border-bottom:0}
+  .nav-links a::after{display:none}
+  .nav-links a[aria-current="page"]{color:var(--amber)}
+  .hero-inner{max-width:none}
+  .split,.feature,.reserve-layout{grid-template-columns:1fr;gap:clamp(24px,4vh,40px)}
+  .split-rev .split-media{order:0}
+  .feature:nth-child(even) .feature-media{order:0}
+  .dish-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hero{padding:120px 0 96px}
+  .hero-copy .wm-hero-logo{width:min(100%,520px)}
+}
+
+@media (max-width:800px){
+  .menu{grid-template-columns:1fr}
+  .field-grid{grid-template-columns:1fr}
+  .page-head{padding:122px 0 54px}
+}
+
+@media (max-width:640px){
+  .wrap{padding:0 18px}
+  .band{padding:clamp(54px,8vh,84px) 0}
+  .band-tight{padding:clamp(40px,6vh,64px) 0}
+  .section-head{margin-bottom:clamp(26px,4vh,42px)}
+  .section-cta{margin-top:28px}
+  h2{font-size:clamp(1.58rem,6.8vw,2.2rem)}
+  .eyebrow{font-size:.6rem;letter-spacing:.22em;margin-bottom:12px}
+
+  /* barra compacta y segura */
+  .nav-inner{gap:8px;padding:10px 14px}
+  .nav-right{gap:8px}
+  .sound{padding:7px 10px;min-height:36px}
+  .sound .sound-txt{display:none}
+  .btn-sm{padding:8px 13px;font-size:.72rem}
+  .nav-toggle{width:38px;height:38px}
+  .wm--nav{font-size:19px}
+  .wm--nav .wm-sub{font-size:6.5px;letter-spacing:.2em;margin-top:2px}
+  .wm-nav-logo{height:32px}
+
+  /* apertura (M + logo + HUD) equilibrada en móvil */
+  .intro-scene{height:185svh}
+  .intro-stage{height:100svh;height:100dvh}
+  .emblem{width:min(38vmin,165px)}
+  .boot-hud{padding:0 18px max(clamp(26px,6vh,58px),env(safe-area-inset-bottom))}
+  .hud-brand{font-size:.58rem;letter-spacing:.26em;margin-bottom:12px}
+  .hud-status{font-size:.62rem;letter-spacing:.18em;margin-bottom:12px}
+  .hud-track,.hud-meta{width:min(84vw,290px)}
+  .hud-spec{font-size:.52rem;letter-spacing:.14em}
+  .boot-actions{flex-wrap:wrap;gap:8px;margin-top:18px}
+  .skip{padding:8px 15px;font-size:.56rem;letter-spacing:.18em}
+
+  /* portada: todo entra limpio y sin recortes en una sola pantalla */
+  .hero{
+    min-height:100svh;min-height:100dvh;
+    padding:clamp(78px,11vh,104px) 0 clamp(62px,9vh,88px);
+    align-content:center;
+  }
+  .hero-inner{padding:0 18px}
+  .hero-copy{width:100%;max-width:460px}
+  .hero-copy .eyebrow{font-size:.56rem;letter-spacing:.2em;margin-bottom:14px}
+  .hero-copy .wm-hero-logo{width:min(100%,350px);aspect-ratio:1183/369;height:auto}
+  .hero-copy .lede{margin-top:16px;font-size:.94rem;line-height:1.52;max-width:36ch}
+  .hero-actions{margin-top:22px;gap:10px}
+  .hero-actions .btn{flex:1 1 auto;min-width:130px;padding:12px 18px;font-size:.8rem}
+  .hero-facts{
+    display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:10px;margin:24px 0 0;padding:16px 0 0;
+  }
+  .hero-facts b{font-size:.88rem;line-height:1.2}
+  .hero-facts span{font-size:.49rem;letter-spacing:.09em;line-height:1.3}
+  .scroll-hint{bottom:max(12px,env(safe-area-inset-bottom));gap:6px;font-size:.48rem;letter-spacing:.2em}
+  .scroll-hint i{height:22px}
+
+  /* páginas internas */
+  .page-head{padding:102px 0 40px}
+  .page-head h1{font-size:clamp(1.85rem,8.4vw,2.6rem);margin-bottom:12px}
+  .page-head .lede{font-size:.95rem;line-height:1.55}
+  .breadcrumb{margin-bottom:14px;font-size:.54rem}
+
+  /* tarjetas, secciones y galería */
+  .split-badge{left:12px;bottom:12px;padding:6px 11px;font-size:.5rem}
+  .rail{padding:6px 18px 22px;gap:14px}
+  .shot{flex-basis:82vw}
+  .dish-grid{grid-template-columns:1fr;gap:26px}
+  .spec-grid{grid-template-columns:1fr;gap:16px}
+  .exp-grid,.contact-grid,.mini-grid{grid-template-columns:1fr;gap:14px}
+  .feature{padding:30px 0}
+  .feature-copy h2{font-size:clamp(1.45rem,6vw,1.9rem)}
+  .card-panel{padding:22px 18px;border-radius:18px}
+  .cta-card{padding:28px 20px;border-radius:20px}
+  .cta-actions{margin-top:22px}
+  .cta-actions .btn{flex:1 1 100%;max-width:300px}
+  .map-frame,.map-frame iframe{min-height:260px}
+  .contact-list li{overflow-wrap:anywhere}
+
+  /* filtros deslizables en una sola línea en móvil */
+  .filters{
+    flex-wrap:nowrap;overflow-x:auto;gap:8px;
+    padding-bottom:6px;margin-bottom:24px;
+    scrollbar-width:none;-webkit-overflow-scrolling:touch;
+  }
+  .filters::-webkit-scrollbar{display:none}
+  .filter{flex:0 0 auto;padding:8px 14px;font-size:.56rem;white-space:nowrap}
+
+  /* galería en 2 columnas cómodas tipo editorial */
+  .gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .gtile{border-radius:12px}
+  .gtile figcaption{padding:10px 10px 9px;flex-direction:column;align-items:flex-start;gap:2px}
+  .gtile figcaption b{font-size:.78rem;line-height:1.15}
+  .gtile figcaption span{font-size:.47rem;letter-spacing:.12em}
+
+  .menu-row{flex-wrap:wrap;gap:6px 10px}
+  .menu-dots{display:none}
+  .menu-price{margin-left:auto}
+
+  .footer{padding:38px 0 max(28px,env(safe-area-inset-bottom))}
+  .footer-inner{flex-direction:column;gap:22px}
+  .footer-bottom{flex-direction:column;gap:6px}
+  .aji-divider{padding:10px 18px}
+  .lb-prev{left:8px}
+  .lb-next{right:8px}
+}
+
+/* teléfonos muy pequeños (≤ 375px) */
+@media (max-width:375px){
+  .wrap{padding:0 14px}
+  .nav-right .btn-sm{display:none}
+  .wm--nav{font-size:18px}
+  .wm-nav-logo{height:28px}
+  .hero{padding:72px 0 56px}
+  .hero-inner{padding:0 14px}
+  .hero-copy .wm-hero-logo{width:min(100%,290px)}
+  .hero-copy .lede{font-size:.88rem;margin-top:14px}
+  .hero-actions .btn{width:100%;flex-basis:100%}
+  .hero-facts b{font-size:.8rem}
+  .hero-facts span{font-size:.45rem}
+  .gallery-grid{grid-template-columns:1fr;gap:12px}
+  .gtile figcaption{flex-direction:row;align-items:baseline}
+  .gtile figcaption b{font-size:.88rem}
+  .gtile figcaption span{font-size:.52rem}
+}
+
+/* teléfonos altos (iPhone 14/15/16 Pro Max, Galaxy S23/S24 Ultra, etc.) */
+@media (max-width:640px) and (min-height:760px){
+  .hero{padding:94px 0 86px}
+  .hero-copy .wm-hero-logo{width:min(100%,370px)}
+  .hero-copy .lede{font-size:.98rem;margin-top:22px}
+  .hero-actions{margin-top:28px}
+  .hero-facts{margin-top:34px;padding-top:20px}
+  .scroll-hint{bottom:max(20px,env(safe-area-inset-bottom))}
+}
+
+/* teléfonos en horizontal o pantallas muy bajas */
+@media (max-height:600px){
+  .hero{padding:76px 0 42px;min-height:auto}
+  .emblem{width:min(28vh,130px)}
+  .boot-hud{padding-bottom:18px}
+  .hud-brand{margin-bottom:8px}
+  .boot-actions{margin-top:12px}
+  .hero-copy .wm-hero-logo{width:min(100%,340px)}
+  .hero-facts{margin-top:18px;padding-top:12px}
+  .scroll-hint{display:none}
+}
+
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none}
+  /* sin animación: la chapa arranca abierta y la escena no se ancla */
+  .intro-scene{height:100svh}
+  .gate{display:none}
+}
