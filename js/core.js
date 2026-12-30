@@ -36,6 +36,8 @@
   var bgAudio = new Audio(base + 'assets/audio/mocherito.mp3');
   bgAudio.loop = true;
   bgAudio.preload = 'auto';
+  bgAudio.autoplay = true;
+  bgAudio.setAttribute('playsinline', '');
   bgAudio.volume = 0.30;
   var savedT = readSavedTime();
   if (savedT > 0) {
@@ -91,6 +93,15 @@
     },
 
     toggle: function () {
+      /* Si estaba encendido por defecto pero el navegador lo tenía pausado/bloqueado,
+         un solo clic lo reproduce de inmediato en lugar de apagarlo. */
+      if (this.on && (bgAudio.paused || this.blocked)) {
+        savePref(true);
+        this.init();
+        this.click(0.14);
+        this.playMusic();
+        return true;
+      }
       this.on = !this.on;
       savePref(this.on);
       if (this.on) {
@@ -190,7 +201,7 @@
   var bootSoundBtn = $('#bootSound');
 
   function syncSoundUI() {
-    var active = Sound.on;
+    var active = Sound.on && !bgAudio.paused && !Sound.blocked;
     if (soundBtn) {
       soundBtn.setAttribute('aria-pressed', String(active));
       var txt = soundBtn.querySelector('.sound-txt');
@@ -203,6 +214,20 @@
   }
   MO.syncSoundUI = syncSoundUI;
 
+  var UNLOCK_EVENTS = ['click', 'pointerdown', 'pointerup', 'touchend', 'mouseup', 'keydown'];
+  function removeUnlockListeners() {
+    UNLOCK_EVENTS.forEach(function (ev) {
+      window.removeEventListener(ev, unlockOnGesture, true);
+    });
+  }
+
+  bgAudio.addEventListener('playing', function () {
+    Sound.blocked = false;
+    removeUnlockListeners();
+    syncSoundUI();
+  });
+  bgAudio.addEventListener('pause', syncSoundUI);
+
   if (soundBtn) soundBtn.addEventListener('click', function () { Sound.toggle(); syncSoundUI(); });
   if (bootSoundBtn) {
     bootSoundBtn.addEventListener('click', function (e) {
@@ -212,10 +237,16 @@
     });
   }
 
-  /* encendido por defecto: intenta reproducir de inmediato */
+  /* encendido por defecto: intenta reproducir de inmediato al cargar */
   syncSoundUI();
   if (Sound.on) {
     Sound.playMusic();
+    window.addEventListener('load', function () {
+      if (Sound.on && bgAudio.paused) Sound.playMusic();
+    }, { once: true });
+    window.addEventListener('pageshow', function () {
+      if (Sound.on && bgAudio.paused) Sound.playMusic();
+    });
   }
 
   /* si el navegador bloqueó el autoplay hasta la primera interacción,
@@ -226,14 +257,15 @@
     if (Sound.on && bgAudio.paused) {
       Sound.playMusic();
     }
-    if (!bgAudio.paused || !Sound.on) {
-      ['pointerdown', 'touchstart', 'keydown'].forEach(function (ev) {
-        window.removeEventListener(ev, unlockOnGesture);
-      });
-    }
   }
-  ['pointerdown', 'touchstart', 'keydown'].forEach(function (ev) {
-    window.addEventListener(ev, unlockOnGesture, { passive: true });
+  UNLOCK_EVENTS.forEach(function (ev) {
+    window.addEventListener(ev, unlockOnGesture, { capture: true, passive: true });
+  });
+
+  document.addEventListener('visibilitychange', function () {
+    if (!document.hidden && Sound.on && bgAudio.paused && !Sound.blocked) {
+      Sound.playMusic();
+    }
   });
 
   /* guarda el minuto actual para continuar la canción entre páginas */

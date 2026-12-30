@@ -29,7 +29,7 @@ window.MOCHERITO.business = {
   /* --- redes sociales (URLs completas; vacío = oculto) --- */
   social: {
     instagram: 'https://www.instagram.com/mocheritotaberna',
-    facebook: 'https://web.facebook.com/VichayitoTtio',
+    facebook: 'https://www.facebook.com/profile.php?id=61593840363631&locale=es_LA',
     tiktok: 'https://www.tiktok.com/@mocheritotaberna'
   }
 };

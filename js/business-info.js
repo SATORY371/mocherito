@@ -1,9 +1,4 @@
-/* ============================================================
-   MOCHERITO · rellena datos de contacto desde /js/data/business.js
-   Uso en HTML:  <a data-biz="phone">…</a>   <span data-biz="address"></span>
-                 <ul data-biz-schedule></ul>  <div data-biz-social></div>
-   Así los datos del negocio se editan en un único archivo.
-   ============================================================ */
+
 (function () {
   'use strict';
 
